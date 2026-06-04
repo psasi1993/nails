@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LACQUÉ — Press-On Nail Couture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blush: #F5E6E0;
+    --rose: #D4877A;
+    --deep-rose: #A8503F;
+    --burgundy: #6B2737;
+    --ivory: #FAF6F2;
+    --charcoal: #1C1714;
+    --muted: #8C7A74;
+    --gold: #C9A96E;
+    --cream: #F0E8DF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(250,246,242,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,135,122,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--burgundy);
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--rose); }
+
+  .nav-cart {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: var(--burgundy);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+
+  .nav-cart:hover { background: var(--deep-rose); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 3rem 4rem 5rem;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5.5rem;
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+    max-width: 380px;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .btn-primary {
+    background: var(--burgundy);
+    color: white;
+    padding: 1rem 2.2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+  }
+
+  .btn-primary:hover {
+    background: var(--deep-rose);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--charcoal);
+    padding: 1rem 2.2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid var(--charcoal);
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--rose);
+    color: var(--rose);
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .hero-badge {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--burgundy);
+    line-height: 1;
+  }
+
+  .badge-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-right {
+    position: relative;
+    background: var(--blush);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Giant decorative nail illustration */
+  .nail-showcase {
+    position: relative;
+    width: 340px;
+    height: 540px;
+  }
+
+  .nail-art-main {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .floating-tag {
+    position: absolute;
+    background: white;
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    box-shadow: 0 4px 24px rgba(107,39,55,0.12);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+  }
+
+  .floating-tag.top-left { top: 60px; left: 0; }
+  .floating-tag.bottom-right { bottom: 80px; right: -10px; }
+  .floating-tag .tag-label { color: var(--muted); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .floating-tag .tag-val { color: var(--burgundy); font-weight: 500; font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+
+  .hero-decor-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(212,135,122,0.12);
+  }
+
+  .circle-1 { width: 300px; height: 300px; top: -60px; right: -60px; }
+  .circle-2 { width: 180px; height: 180px; bottom: 60px; left: 30px; background: rgba(201,169,110,0.10); }
+
+  /* MARQUEE */
+  .marquee-bar {
+    background: var(--burgundy);
+    color: white;
+    padding: 0.85rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-flex;
+    gap: 3rem;
+    animation: marquee 22s linear infinite;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .marquee-inner span { color: var(--gold); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* PRODUCTS */
+  .products {
+    padding: 7rem 5rem;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+  }
+
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  .filter-tabs {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .filter-tab {
+    padding: 0.5rem 1.1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--cream);
+    background: var(--cream);
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--burgundy);
+    color: white;
+    border-color: var(--burgundy);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    cursor: pointer;
+    group: true;
+  }
+
+  .product-img {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    aspect-ratio: 3/4;
+  }
+
+  .product-canvas {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover .product-canvas { transform: scale(1.04); }
+
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--burgundy);
+    color: white;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  .product-badge.new { background: var(--gold); color: var(--charcoal); }
+
+  .product-quick-add {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--burgundy);
+    color: white;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0.75rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .product-card:hover .product-quick-add { transform: translateY(0); }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.25rem;
+  }
+
+  .product-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+
+  .product-price-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--burgundy);
+  }
+
+  .product-price-old {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .swatches {
+    display: flex;
+    gap: 5px;
+    margin-top: 0.5rem;
+  }
+
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .swatch:hover { transform: scale(1.2); }
+
+  /* HOW IT WORKS */
+  .how {
+    background: var(--blush);
+    padding: 7rem 5rem;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .step {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(212,135,122,0.25);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step-icon {
+    width: 52px;
+    height: 52px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-size: 1.4rem;
+    border: 2px solid rgba(212,135,122,0.3);
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 7rem 5rem;
+    background: var(--ivory);
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .review-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 4px;
+    border: 1px solid var(--cream);
+  }
+
+  .stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--charcoal);
+    margin-bottom: 1.25rem;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .reviewer-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: white;
+    background: var(--rose);
+    flex-shrink: 0;
+  }
+
+  .reviewer-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+
+  .reviewer-loc {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* BANNER */
+  .banner {
+    background: var(--charcoal);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 420px;
+    overflow: hidden;
+  }
+
+  .banner-left {
+    padding: 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .banner-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+
+  .banner-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.4rem;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+
+  .banner-title em { font-style: italic; color: var(--rose); }
+
+  .banner-body {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 360px;
+  }
+
+  .banner-right {
+    background: var(--burgundy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* EMAIL */
+  .email-form {
+    display: flex;
+    gap: 0;
+    max-width: 380px;
+  }
+
+  .email-input {
+    flex: 1;
+    padding: 0.85rem 1.2rem;
+    font-size: 0.82rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    outline: none;
+    border-radius: 2px 0 0 2px;
+  }
+
+  .email-input::placeholder { color: rgba(255,255,255,0.4); }
+
+  .email-btn {
+    padding: 0.85rem 1.4rem;
+    background: var(--rose);
+    color: white;
+    border: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 0 2px 2px 0;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .email-btn:hover { background: var(--deep-rose); }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.55);
+    padding: 4rem 5rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    margin-top: 1rem;
+    max-width: 240px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 0.6rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li:hover { color: white; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.7s ease both; }
+  .hero-title { animation: fadeUp 0.7s 0.12s ease both; }
+  .hero-subtitle { animation: fadeUp 0.7s 0.22s ease both; }
+  .hero-cta-group { animation: fadeUp 0.7s 0.32s ease both; }
+  .hero-badges { animation: fadeUp 0.7s 0.42s ease both; }
+
+  /* SVG Nail illustrations */
+  .nail-svg { filter: drop-shadow(0 12px 28px rgba(107,39,55,0.22)); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">LAC<span>QUÉ</span></a>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <button class="nav-cart">🛒 Cart (0)</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">New Collection 2025</div>
+    <h1 class="hero-title">Press-On<br><em>Couture</em><br>Nails</h1>
+    <p class="hero-subtitle">Salon-perfect nails in under 10 minutes. No UV lamp, no damage, no compromise.</p>
+    <div class="hero-cta-group">
+      <a href="#shop" class="btn-primary">Shop Now</a>
+      <a href="#how" class="btn-outline">How it works</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge">
+        <span class="badge-num">120+</span>
+        <span class="badge-label">Styles Available</span>
+      </div>
+      <div class="hero-badge">
+        <span class="badge-num">2wk</span>
+        <span class="badge-label">Lasting Wear</span>
+      </div>
+      <div class="hero-badge">
+        <span class="badge-num">50k+</span>
+        <span class="badge-label">Happy Customers</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-decor-circle circle-1"></div>
+    <div class="hero-decor-circle circle-2"></div>
+
+    <div class="nail-showcase">
+      <div class="nail-art-main">
+        <svg class="nail-svg" width="260" height="480" viewBox="0 0 260 480" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="nail1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E8B4B8"/>
+              <stop offset="100%" stop-color="#C46E7A"/>
+            </linearGradient>
+            <linearGradient id="nail2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F5D5C8"/>
+              <stop offset="100%" stop-color="#D4877A"/>
+            </linearGradient>
+            <linearGradient id="nail3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C9A96E"/>
+              <stop offset="100%" stop-color="#A07840"/>
+            </linearGradient>
+            <linearGradient id="nail4" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6B2737"/>
+              <stop offset="100%" stop-color="#4A1825"/>
+            </linearGradient>
+            <linearGradient id="nail5" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F0E8DF"/>
+              <stop offset="100%" stop-color="#D4C4BA"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Thumb - biggest -->
+          <rect x="90" y="270" width="80" height="110" rx="40" ry="40" fill="url(#nail4)"/>
+          <rect x="98" y="278" width="30" height="22" rx="10" fill="rgba(255,255,255,0.18)"/>
+          <!-- Dot art on thumb -->
+          <circle cx="130" cy="340" r="6" fill="rgba(201,169,110,0.8)"/>
+          <circle cx="145" cy="320" r="3.5" fill="rgba(201,169,110,0.6)"/>
+          <circle cx="115" cy="325" r="3.5" fill="rgba(201,169,110,0.6)"/>
+
+          <!-- Index finger -->
+          <rect x="10" y="185" width="56" height="85" rx="28" ry="28" fill="url(#nail1)"/>
+          <rect x="17" y="192" width="22" height="16" rx="8" fill="rgba(255,255,255,0.22)"/>
+          <!-- Floral detail -->
+          <circle cx="38" cy="240" r="4" fill="rgba(255,255,255,0.5)"/>
+          <circle cx="38" cy="228" r="3" fill="rgba(255,255,255,0.35)"/>
+          <circle cx="46" cy="234" r="3" fill="rgba(255,255,255,0.35)"/>
+          <circle cx="30" cy="234" r="3" fill="rgba(255,255,255,0.35)"/>
+
+          <!-- Middle finger - tallest -->
+          <rect x="72" y="140" width="56" height="100" rx="28" ry="28" fill="url(#nail2)"/>
+          <rect x="79" y="148" width="22" height="16" rx="8" fill="rgba(255,255,255,0.22)"/>
+          <line x1="100" y1="195" x2="100" y2="228" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+          <line x1="90" y1="210" x2="110" y2="210" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+
+          <!-- Ring finger -->
+          <rect x="134" y="155" width="56" height="95" rx="28" ry="28" fill="url(#nail3)"/>
+          <rect x="141" y="163" width="22" height="16" rx="8" fill="rgba(255,255,255,0.22)"/>
+          <!-- Glitter dots -->
+          <circle cx="162" cy="205" r="2.5" fill="white" opacity="0.7"/>
+          <circle cx="155" cy="215" r="2" fill="white" opacity="0.5"/>
+          <circle cx="170" cy="215" r="2" fill="white" opacity="0.5"/>
+          <circle cx="162" cy="225" r="2.5" fill="white" opacity="0.65"/>
+
+          <!-- Pinky - smallest -->
+          <rect x="196" y="195" width="48" height="80" rx="24" ry="24" fill="url(#nail5)"/>
+          <rect x="202" y="202" width="18" height="13" rx="7" fill="rgba(255,255,255,0.28)"/>
+          <!-- Marble-ish lines -->
+          <path d="M204 240 Q215 232 228 246" stroke="rgba(168,80,63,0.4)" stroke-width="1.5" fill="none"/>
+          <path d="M204 252 Q218 245 228 255" stroke="rgba(168,80,63,0.3)" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+
+      <div class="floating-tag top-left">
+        <div class="tag-label">Best Seller</div>
+        <div class="tag-val">Rosé & Gold</div>
+      </div>
+
+      <div class="floating-tag bottom-right">
+        <div class="tag-label">Starting from</div>
+        <div class="tag-val">₹599</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    Free shipping over ₹999 &nbsp;<span>✦</span>&nbsp; 120+ exclusive designs &nbsp;<span>✦</span>&nbsp; Up to 2 weeks wear &nbsp;<span>✦</span>&nbsp; Salon quality at home &nbsp;<span>✦</span>&nbsp; No UV lamp needed &nbsp;<span>✦</span>&nbsp; Free shipping over ₹999 &nbsp;<span>✦</span>&nbsp; 120+ exclusive designs &nbsp;<span>✦</span>&nbsp; Up to 2 weeks wear &nbsp;<span>✦</span>&nbsp; Salon quality at home &nbsp;<span>✦</span>&nbsp; No UV lamp needed &nbsp;<span>✦</span>&nbsp;
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="shop" class="products">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Featured Collection</div>
+      <h2 class="section-title">Trending <em>Styles</em></h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active">All</button>
+      <button class="filter-tab">Nude</button>
+      <button class="filter-tab">Bold</button>
+      <button class="filter-tab">Glitter</button>
+      <button class="filter-tab">French</button>
+    </div>
+  </div>
+
+  <div class="product-grid">
+    <!-- Card 1 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-canvas" style="background: linear-gradient(135deg, #F5E6E0 0%, #E8C4BE 100%);">
+          <svg width="100" height="160" viewBox="0 0 100 160">
+            <rect x="20" y="20" width="60" height="90" rx="30" fill="#D4877A"/>
+            <rect x="28" y="28" width="22" height="16" rx="8" fill="rgba(255,255,255,0.3)"/>
+            <circle cx="50" cy="85" r="8" fill="rgba(255,255,255,0.4)"/>
+            <circle cx="50" cy="73" r="5" fill="rgba(255,255,255,0.3)"/>
+            <circle cx="40" cy="80" r="5" fill="rgba(255,255,255,0.3)"/>
+            <circle cx="60" cy="80" r="5" fill="rgba(255,255,255,0.3)"/>
+          </svg>
+        </div>
+        <div class="product-badge new">New</div>
+        <div class="product-quick-add">+ Quick Add</div>
+      </div>
+      <div class="product-name">Petal Blush</div>
+      <div class="product-sub">24 Piece Kit · Almond Shape</div>
+      <div class="product-price-row">
+        <span class="product-price">₹799</span>
+        <span class="product-price-old">₹999</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#D4877A;" title="Rose"></div>
+        <div class="swatch" style="background:#E8C4BE;" title="Blush"></div>
+        <div class="swatch" style="background:#F5E6E0;" title="Nude"></div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-canvas" style="background: linear-gradient(135deg, #2C1A28 0%, #4A2640 100%);">
+          <svg width="100" height="160" viewBox="0 0 100 160">
+            <rect x="20" y="20" width="60" height="90" rx="30" fill="#6B2737"/>
+            <rect x="28" y="28" width="22" height="16" rx="8" fill="rgba(255,255,255,0.15)"/>
+            <circle cx="50" cy="80" r="6" fill="#C9A96E" opacity="0.9"/>
+            <circle cx="38" cy="88" r="4" fill="#C9A96E" opacity="0.7"/>
+            <circle cx="62" cy="88" r="4" fill="#C9A96E" opacity="0.7"/>
+            <circle cx="50" cy="95" r="4" fill="#C9A96E" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="product-badge">Bestseller</div>
+        <div class="product-quick-add">+ Quick Add</div>
+      </div>
+      <div class="product-name">Midnight Velvet</div>
+      <div class="product-sub">24 Piece Kit · Coffin Shape</div>
+      <div class="product-price-row">
+        <span class="product-price">₹899</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#6B2737;" title="Burgundy"></div>
+        <div class="swatch" style="background:#1C1714;" title="Black"></div>
+        <div class="swatch" style="background:#4A2640;" title="Plum"></div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-canvas" style="background: linear-gradient(135deg, #FFF9F0 0%, #F5E8D0 100%);">
+          <svg width="100" height="160" viewBox="0 0 100 160">
+            <rect x="20" y="20" width="60" height="90" rx="30" fill="#C9A96E"/>
+            <rect x="28" y="28" width="22" height="16" rx="8" fill="rgba(255,255,255,0.35)"/>
+            <circle cx="42" cy="80" r="3" fill="white" opacity="0.8"/>
+            <circle cx="52" cy="72" r="2.5" fill="white" opacity="0.6"/>
+            <circle cx="60" cy="82" r="3" fill="white" opacity="0.7"/>
+            <circle cx="48" cy="90" r="2.5" fill="white" opacity="0.6"/>
+            <circle cx="38" cy="90" r="2" fill="white" opacity="0.5"/>
+            <circle cx="62" cy="90" r="2" fill="white" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="product-badge new">New</div>
+        <div class="product-quick-add">+ Quick Add</div>
+      </div>
+      <div class="product-name">Golden Hour</div>
+      <div class="product-sub">24 Piece Kit · Stiletto Shape</div>
+      <div class="product-price-row">
+        <span class="product-price">₹949</span>
+        <span class="product-price-old">₹1199</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#C9A96E;" title="Gold"></div>
+        <div class="swatch" style="background:#D4B896;" title="Champagne"></div>
+        <div class="swatch" style="background:#A07840;" title="Bronze"></div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-canvas" style="background: linear-gradient(135deg, #F0F5FA 0%, #D8E8F5 100%);">
+          <svg width="100" height="160" viewBox="0 0 100 160">
+            <rect x="20" y="20" width="60" height="90" rx="30" fill="white"/>
+            <rect x="20" y="88" width="60" height="22" rx="0" fill="#D4877A"/>
+            <rect x="28" y="28" width="22" height="16" rx="8" fill="rgba(200,200,200,0.3)"/>
+            <line x1="20" y1="88" x2="80" y2="88" stroke="#E8C4BE" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="product-quick-add">+ Quick Add</div>
+      </div>
+      <div class="product-name">Classic French</div>
+      <div class="product-sub">24 Piece Kit · Square Shape</div>
+      <div class="product-price-row">
+        <span class="product-price">₹699</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#F5F5F5; border:1px solid #ddd;" title="White"></div>
+        <div class="swatch" style="background:#FBEAEB;" title="Pink"></div>
+        <div class="swatch" style="background:#F0E8DF;" title="Nude"></div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-canvas" style="background: linear-gradient(135deg, #E8F0E8 0%, #C8DEC8 100%);">
+          <svg width="100" height="160" viewBox="0 0 100 160">
+            <rect x="20" y="20" width="60" height="90" rx="30" fill="#5A8A60"/>
+            <rect x="28" y="28" width="22" height="16" rx="8" fill="rgba(255,255,255,0.25)"/>
+            <path d="M34 75 Q50 60 66 75" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" fill="none"/>
+            <path d="M34 83 Q50 68 66 83" stroke="rgba(255,255,255,0.35)" stroke-width="1" fill="none"/>
+            <path d="M34 91 Q50 76 66 91" stroke="rgba(255,255,255,0.25)" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <div class="product-badge new">New</div>
+        <div class="product-quick-add">+ Quick Add</div>
+      </div>
+      <div class="product-name">Emerald Ombré</div>
+      <div class="product-sub">24 Piece Kit · Oval Shape</div>
+      <div class="product-price-row">
+        <span class="product-price">₹849</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#5A8A60;" title="Emerald"></div>
+        <div class="swatch" style="background:#4A6A50;" title="Forest"></div>
+        <div class="swatch" style="background:#89A87A;" title="Sage"></div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-canvas" style="background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);">
+          <svg width="100" height="160" viewBox="0 0 100 160">
+            <rect x="20" y="20" width="60" height="90" rx="30" fill="#16213E"/>
+            <rect x="28" y="28" width="22" height="16" rx="8" fill="rgba(255,255,255,0.1)"/>
+            <!-- Holographic dots -->
+            <circle cx="38" cy="65" r="2" fill="#FF6B9D" opacity="0.8"/>
+            <circle cx="55" cy="58" r="1.5" fill="#A8D8FF" opacity="0.8"/>
+            <circle cx="65" cy="70" r="2" fill="#FFC857" opacity="0.8"/>
+            <circle cx="45" cy="80" r="1.5" fill="#72D5AC" opacity="0.8"/>
+            <circle cx="62" cy="82" r="2" fill="#FF6B9D" opacity="0.7"/>
+            <circle cx="35" cy="88" r="1.5" fill="#A8D8FF" opacity="0.7"/>
+            <circle cx="52" cy="92" r="2" fill="#FFC857" opacity="0.7"/>
+            <circle cx="68" cy="92" r="1.5" fill="#72D5AC" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="product-badge">Limited</div>
+        <div class="product-quick-add">+ Quick Add</div>
+      </div>
+      <div class="product-name">Galaxy Glitter</div>
+      <div class="product-sub">24 Piece Kit · Coffin Shape</div>
+      <div class="product-price-row">
+        <span class="product-price">₹999</span>
+        <span class="product-price-old">₹1299</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#16213E;" title="Night"></div>
+        <div class="swatch" style="background:#2D1B69;" title="Galaxy"></div>
+        <div class="swatch" style="background:#0F3460;" title="Deep Blue"></div>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-canvas" style="background: linear-gradient(135deg, #FFF0F5 0%, #FFD6E7 100%);">
+          <svg width="100" height="160" viewBox="0 0 100 160">
+            <rect x="20" y="20" width="60" height="90" rx="30" fill="#FFB3C6"/>
+            <rect x="28" y="28" width="22" height="16" rx="8" fill="rgba(255,255,255,0.45)"/>
+            <!-- Baby stars -->
+            <text x="44" y="78" font-size="10" fill="rgba(255,255,255,0.8)">✦</text>
+            <text x="55" y="92" font-size="7" fill="rgba(255,255,255,0.6)">✦</text>
+            <text x="35" y="90" font-size="7" fill="rgba(255,255,255,0.6)">✦</text>
+          </svg>
+        </div>
+        <div class="product-badge new">New</div>
+        <div class="product-quick-add">+ Quick Add</div>
+      </div>
+      <div class="product-name">Sugar Baby Pink</div>
+      <div class="product-sub">24 Piece Kit · Round Shape</div>
+      <div class="product-price-row">
+        <span class="product-price">₹649</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#FFB3C6;" title="Baby Pink"></div>
+        <div class="swatch" style="background:#FFC8D5;" title="Sakura"></div>
+        <div class="swatch" style="background:#FFE4EC;" title="Petal"></div>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-canvas" style="background: linear-gradient(135deg, #2C1810 0%, #4A2C1A 100%);">
+          <svg width="100" height="160" viewBox="0 0 100 160">
+            <rect x="20" y="20" width="60" height="90" rx="30" fill="#8B4513"/>
+            <rect x="28" y="28" width="22" height="16" rx="8" fill="rgba(255,255,255,0.18)"/>
+            <!-- Tortoise shell pattern -->
+            <ellipse cx="45" cy="72" rx="10" ry="7" fill="rgba(0,0,0,0.25)"/>
+            <ellipse cx="60" cy="82" rx="8" ry="6" fill="rgba(0,0,0,0.2)"/>
+            <ellipse cx="40" cy="87" rx="7" ry="5" fill="rgba(0,0,0,0.18)"/>
+          </svg>
+        </div>
+        <div class="product-badge">Bestseller</div>
+        <div class="product-quick-add">+ Quick Add</div>
+      </div>
+      <div class="product-name">Tortoiseshell</div>
+      <div class="product-sub">24 Piece Kit · Almond Shape</div>
+      <div class="product-price-row">
+        <span class="product-price">₹849</span>
+        <span class="product-price-old">₹999</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#8B4513;" title="Brown"></div>
+        <div class="swatch" style="background:#D2691E;" title="Caramel"></div>
+        <div class="swatch" style="background:#4A2C1A;" title="Dark"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how">
+  <div style="text-align: center;">
+    <div class="section-eyebrow" style="justify-content: center; display: flex; align-items: center; gap: 0.75rem;">
+      <span style="display:block; width:40px; height:1px; background:var(--gold);"></span>
+      The Process
+      <span style="display:block; width:40px; height:1px; background:var(--gold);"></span>
+    </div>
+    <h2 class="section-title">Done in <em>Minutes,</em> Lasts Weeks</h2>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">📏</div>
+      <div class="step-title">Size Your Nails</div>
+      <p class="step-desc">Use our sizing guide to find your perfect fit from the 12 sizes included in each kit.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">🧴</div>
+      <div class="step-title">Prep Your Nails</div>
+      <p class="step-desc">Clean, buff, and apply the primer tab included. Dry nails grip longer — up to 2 weeks.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">💅</div>
+      <div class="step-title">Press & Hold</div>
+      <p class="step-desc">Align the nail, press firmly from cuticle to tip for 10–15 seconds. That's it!</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">✨</div>
+      <div class="step-title">Flaunt & Enjoy</div>
+      <p class="step-desc">Wear for 1–14 days, then soak off safely with warm water. No damage to your natural nails.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews" class="testimonials">
+  <div style="text-align:center; margin-bottom: 0;">
+    <div class="section-eyebrow" style="justify-content: center; display: flex; align-items: center; gap: 0.75rem;">
+      <span style="display:block; width:40px; height:1px; background:var(--gold);"></span>
+      Reviews
+      <span style="display:block; width:40px; height:1px; background:var(--gold);"></span>
+    </div>
+    <h2 class="section-title">They <em>Obsess.</em> We Deliver.</h2>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I've tried so many press-on brands but LACQUÉ is on a completely different level. The Midnight Velvet set lasted me 11 days with zero lifting!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">SR</div>
+        <div>
+          <div class="reviewer-name">Sneha R.</div>
+          <div class="reviewer-loc">Mumbai</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The Golden Hour kit is absolutely stunning in person. Multiple people at the office thought I'd gotten a salon gel manicure. Will repurchase forever!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">PK</div>
+        <div>
+          <div class="reviewer-name">Priya K.</div>
+          <div class="reviewer-loc">Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"As someone who constantly breaks natural nails, this is genuinely life-changing. Beautiful designs, easy to apply, easy to remove. 10/10."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">DM</div>
+        <div>
+          <div class="reviewer-name">Divya M.</div>
+          <div class="reviewer-loc">Chennai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL BANNER -->
+<section class="banner">
+  <div class="banner-left">
+    <div class="banner-eyebrow">Join The Club</div>
+    <h2 class="banner-title">Get <em>15% Off</em><br>Your First Order</h2>
+    <p class="banner-body">Subscribe for exclusive drops, early access to new collections, and nail care tips delivered straight to your inbox.</p>
+    <div class="email-form">
+      <input type="email" class="email-input" placeholder="your@email.com">
+      <button class="email-btn">Subscribe</button>
+    </div>
+  </div>
+  <div class="banner-right">
+    <svg width="260" height="300" viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg" opacity="0.25">
+      <text x="20" y="120" font-family="Georgia, serif" font-size="160" font-weight="bold" fill="white" opacity="0.3">💅</text>
+    </svg>
+    <div style="position:absolute; text-align:center;">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:5rem; font-weight:300; color:rgba(255,255,255,0.15); line-height:1;">LACQUÉ</div>
+      <div style="color:rgba(255,255,255,0.5); font-size:0.75rem; letter-spacing:0.3em; text-transform:uppercase; margin-top:0.5rem;">Press-On Nail Couture</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; letter-spacing:0.2em; color:white;">LAC<span style="color:var(--gold);">QUÉ</span></div>
+      <p>Premium press-on nails crafted for the woman who refuses to compromise on style — or her time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li>New Arrivals</li>
+        <li>Bestsellers</li>
+        <li>Nail Kits</li>
+        <li>Nail Art Sets</li>
+        <li>Gift Sets</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li>Sizing Guide</li>
+        <li>Application Tips</li>
+        <li>FAQs</li>
+        <li>Returns</li>
+        <li>Track Order</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <ul>
+        <li>Instagram</li>
+        <li>Pinterest</li>
+        <li>YouTube</li>
+        <li>TikTok</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 LACQUÉ. All rights reserved.</span>
+    <span>Made with ♥ in India &nbsp;·&nbsp; Privacy Policy &nbsp;·&nbsp; Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+  // Filter tabs
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Cart counter
+  let cartCount = 0;
+  document.querySelectorAll('.product-quick-add').forEach(btn => {
+    btn.addEventListener('click', e => {
+      cartCount++;
+      document.querySelector('.nav-cart').textContent = `🛒 Cart (${cartCount})`;
+      btn.textContent = '✓ Added!';
+      setTimeout(() => btn.textContent = '+ Quick Add', 1200);
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .step, .review-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
